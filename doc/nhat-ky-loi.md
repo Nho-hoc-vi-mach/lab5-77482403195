@@ -12,12 +12,19 @@
 
 | Ban | Smoke test (make bug N=..) | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
 |-----|--------------------------------|------------------------------------------|
-| 1   |                                |                                          |
-| 2   |                                |                                          |
-| 3   |                                |                                          |
-| 4   |                                |                                          |
-| 5   |                                |                                          |
+| 1   |                 pass           |                                 |
+| 2   |                 pass           |                                 |
+| 3   |                 fail           |                                          |
+| 4   |                 fail           |                                          |
+| 5   |                 pass           |                                          |
 
+tb Smoke chưa kiểm tra ba tình huống sau:
+
+- Bộ nhân đã tính xong nhưng bên ngoài chưa sẵn sàng nhận kết quả (Backpressure).
+- Bộ nhân đang tính toán nhưng bên ngoài đã đưa yêu cầu phép nhân mới.
+- Bộ nhân đã nhận dữ liệu nhưng bên ngoài lại thay đổi giá trị đầu vào a, b trong quá trình CALC.
+
+Kết luận: tb Smoke chỉ phát hiện được 2/5 bản RTL có lỗi và bỏ sót 3/5 bản. Vì vậy, cần xây dựng Testbench mới để kiểm tra.
 ## Ban 1
 
 - Dong LOI dau tien:
