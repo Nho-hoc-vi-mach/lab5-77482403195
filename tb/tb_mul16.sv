@@ -73,6 +73,12 @@ module tb_mul16;
     logic prev_rst = 0;
     logic waiting_resp = 0;
     int age = 0;
+        // ---------- Functional Coverage ----------
+    int cov_bp = 0;
+    int cov_cho = 0;
+    int cov_b15 = 0;
+    int cov_zero = 0;
+    int cov_max = 0;
  
     always @(posedge clk) begin
 	    if (!rst) begin
@@ -106,6 +112,24 @@ module tb_mul16;
 
         prev_stall = resp_valid && !resp_ready;
         prev_p = p;
+	
+	// Functional Coverage
+        if (resp_valid && !resp_ready)
+            cov_bp = cov_bp + 1;
+
+        if (req_valid && !req_ready)
+            cov_cho = cov_cho + 1;
+
+        if (req_valid && req_ready) begin
+            if (b[W-1])
+                cov_b15 = cov_b15 + 1;
+
+            if (a == '0 || b == '0)
+                cov_zero = cov_zero + 1;
+
+            if (a == {W{1'b1}} && b == {W{1'b1}})
+                cov_max = cov_max + 1;
+        end
 	// A3: Kiem tra do tre W chu ky
         if (waiting_resp) begin
             age = age + 1;
@@ -199,8 +223,25 @@ end
         end
 
         // TODO (buoc 5): in do phu va bao loi neu thieu
+	$display("========== FUNCTIONAL COVERAGE ==========");
+        $display("cov_bp   = %0d", cov_bp);
+        $display("cov_cho  = %0d", cov_cho);
+        $display("cov_b15  = %0d", cov_b15);
+        $display("cov_zero = %0d", cov_zero);
+        $display("cov_max  = %0d", cov_max);
 
-        if (n_gui != N + 8) begin
+        if (cov_bp == 0 || cov_cho == 0 ||
+            cov_b15 == 0 || cov_zero == 0 ||
+            cov_max == 0) begin
+            errors = errors + 1;
+            $display("LOI: chua du do phu chuc nang");
+        end
+        else begin
+            $display("COVERAGE: DAT 5/5");
+        end
+
+
+	if (n_gui != N + 8) begin
             errors = errors + 1;
             $display("LOI: driver moi gui %0d/%0d yeu cau", n_gui, N + 8);
         end
