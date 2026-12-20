@@ -210,7 +210,7 @@ end
         gui(16'd0,     16'hFFFF);
         repeat (N) begin
             r = $urandom;
-            if (r[1:0] == 2'b00) nghi(r[3:2]);   // 1/4 so lan nghi 0..3 chu ky
+            if (r[1:0] == 2'b00) nghi(int'(r[3:2]));   // 1/4 so lan nghi 0..3 chu ky
             r = $urandom;
             gui(r[15:0], r[31:16]);
         end
