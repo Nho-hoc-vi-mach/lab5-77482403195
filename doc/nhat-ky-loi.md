@@ -29,41 +29,38 @@ Kết luận: tb Smoke chỉ phát hiện được 2/5 bản RTL có lỗi và b
 Sau khi bổ sung Driver, Scoreboard và Backpressure ngẫu nhiên, testbench đã phát hiện được cả 5/5 bản RTL có lỗi. RTL chính sau khi sửa vẫn PASS 308/308 phép nhân.
 Backpressure giúp kiểm tra khả năng giữ kết quả và giao thức truyền nhận khi bên nhận chưa sẵn sàng. Khả năng phát hiện các bản RTL lỗi tăng từ 2/5 lên 5/5.
 ## Ban 1
-
-- Dong LOI dau tien:
-- Kiem tra nao bat duoc (scoreboard / A1 / A2 / A3 / A4):
-- Tren dang song: thoi diem, tin hieu sai, gia tri:
-- Gia thuyet (dong RTL nao sai, vi sao):
+- Dong LOI dau tien: LOI A1 t=1475000: khong giu ket qua.
+- Kiem tra nao bat duoc: Scoreboard va A1 (75 lan vi pham A1).
+- Tren dang song:
+- Gia thuyet:
 - Xac nhan:
-
 ## Ban 2
 
-- Dong LOI dau tien:
-- Kiem tra nao bat duoc:
+- Dong LOI dau tien: LOI A2 t=205000: sai giao thuc.
+- Kiem tra nao bat duoc:Scoreboard, A2 (179 lan) va A3 (38 lan).
 - Tren dang song:
 - Gia thuyet:
 - Xac nhan:
 
 ## Ban 3
 
-- Dong LOI dau tien:
-- Kiem tra nao bat duoc:
+- Dong LOI dau tien:LOI A3 t=195000: sai do tre, age=16.
+- Kiem tra nao bat duoc:Scoreboard va A3 (308 lan).
 - Tren dang song:
 - Gia thuyet:
 - Xac nhan:
 
 ## Ban 4
 
-- Dong LOI dau tien:
-- Kiem tra nao bat duoc:
+- Dong LOI dau tien:LOI t=385000: ket qua thu 2 p=0x0000008f, mong doi 0x00000000.
+- Kiem tra nao bat duoc:Scoreboard (307 loi), khong co vi pham A1-A4.
 - Tren dang song:
 - Gia thuyet:
 - Xac nhan:
-
 ## Ban 5
 
-- Dong LOI dau tien:
-- Kiem tra nao bat duoc:
+- Dong LOI dau tien: LOI A1 t=3845000: khong giu ket qua.
+- Kiem tra nao bat duoc:Scoreboard va A1 (74 lan vi pham A1).
 - Tren dang song:
 - Gia thuyet:
 - Xac nhan:

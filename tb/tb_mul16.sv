@@ -65,8 +65,71 @@ module tb_mul16;
     // ---------- Scoreboard, kiem tra giao thuc, do phu ----------
     logic [2*W-1:0] exp_q [0:MAXQ-1];   // hang doi vong: ket qua mong doi
     int             wr = 0, rd = 0;     // vi tri ghi, vi tri doc
+
+
+
+    logic prev_stall = 0;
+    logic [2*W-1:0] prev_p;
+    logic prev_rst = 0;
+    logic waiting_resp = 0;
+    int age = 0;
+ 
     always @(posedge clk) begin
 	    if (!rst) begin
+	// A4: Kiem tra trang thai sau reset
+        if (prev_rst) begin
+            if (req_ready !== 1'b1 ||
+                resp_valid !== 1'b0) begin
+                errors = errors + 1;
+                $display("LOI A4 t=%0t: reset sai", $time);
+            end
+        end
+
+        prev_rst = rst;
+
+        if (rst) begin
+            prev_stall = 0;
+            waiting_resp = 0;
+            age = 0;
+        end
+	// A1: Giu ket qua khi backpressure
+        if (prev_stall && (!resp_valid || p !== prev_p)) begin
+            errors = errors + 1;
+            $display("LOI A1 t=%0t: khong giu ket qua", $time);
+        end
+
+        // A2: Khong dong thoi ready va valid
+        if (req_ready && resp_valid) begin
+            errors = errors + 1;
+            $display("LOI A2 t=%0t: sai giao thuc", $time);
+        end
+
+        prev_stall = resp_valid && !resp_ready;
+        prev_p = p;
+	// A3: Kiem tra do tre W chu ky
+        if (waiting_resp) begin
+            age = age + 1;
+
+            if (resp_valid) begin
+                if (age != W + 1) begin
+                    errors = errors + 1;
+                    $display("LOI A3 t=%0t: sai do tre, age=%0d",
+                             $time, age);
+                end
+                waiting_resp = 0;
+            end
+            else if (age == W + 1) begin
+                errors = errors + 1;
+                $display("LOI A3 t=%0t: ket qua qua muon", $time);
+                waiting_resp = 0;
+            end
+        end
+
+        if (req_valid && req_ready) begin
+            waiting_resp = 1;
+            age = 0;
+        end
+
 
     // TODO (buoc 2): khoi always @(posedge clk) - nhan yeu cau, nhan ket qua, so sanh
     if (resp_valid && resp_ready) begin
