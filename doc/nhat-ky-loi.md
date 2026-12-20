@@ -2,11 +2,11 @@
 
 ## Loi trong rtl/mul16.sv (buoc 2)
 
-- Smoke test (make sim):
-- tb_mul16 (make sim TB_TOP=tb_mul16), dong LOI dau tien:
+- Smoke test (make sim): PASS, không phát hiện được lỗi khi đầu vào thay đổi sau handshake.
+- tb_mul16 (make sim TB_TOP=tb_mul16), dong LOI dau tien: LOI t=205000: ket qua thu 1 p=0x00000000, mong doi 0x0000008f. Tổng cộng 306 lỗi.
 - Tren dang song: phep nhan nao, thoi diem, tin hieu nao khac voi dac ta:
-- Vi sao smoke test khong thay:
-- Dong RTL sai va cach sua:
+- Vi sao smoke test khong thay:Smoke test giữ nguyên dữ liệu đầu vào trong quá trình tính toán nên không phát hiện lỗi sử dụng trực tiếp tín hiệu b.
+- Dong RTL sai va cach sua:Dòng 57 sử dụng b[cnt], sửa thành mplier[0] để lấy bit thấp nhất của thanh ghi số nhân đã lưu. Sau khi sửa, Verilator PASS 308/308 phép nhân.
 
 ## 5 ban RTL cua giang vien
 
