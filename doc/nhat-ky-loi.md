@@ -10,13 +10,13 @@
 
 ## 5 ban RTL cua giang vien
 
-| Ban | Smoke test (make bug N=..) | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
+| Ban | Smoke test (make bug N=..)     | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
 |-----|--------------------------------|------------------------------------------|
-| 1   |                 pass           |                                 |
-| 2   |                 pass           |                                 |
-| 3   |                 fail           |                                          |
-| 4   |                 fail           |                                          |
-| 5   |                 pass           |                                          |
+| 1   |                 pass           |                  FAIL - 216 loi          |
+| 2   |                 pass           |                  FAIL - 131 loi          |
+| 3   |                 fail           |                  FAIL - 151 loi          |
+| 4   |                 fail           |                  FAIL - 307 loi          |
+| 5   |                 pass           |                  FAIL - 74 loi           |
 
 tb Smoke chưa kiểm tra ba tình huống sau:
 
@@ -25,6 +25,9 @@ tb Smoke chưa kiểm tra ba tình huống sau:
 - Bộ nhân đã nhận dữ liệu nhưng bên ngoài lại thay đổi giá trị đầu vào a, b trong quá trình CALC.
 
 Kết luận: tb Smoke chỉ phát hiện được 2/5 bản RTL có lỗi và bỏ sót 3/5 bản. Vì vậy, cần xây dựng Testbench mới để kiểm tra.
+
+Sau khi bổ sung Driver, Scoreboard và Backpressure ngẫu nhiên, testbench đã phát hiện được cả 5/5 bản RTL có lỗi. RTL chính sau khi sửa vẫn PASS 308/308 phép nhân.
+Backpressure giúp kiểm tra khả năng giữ kết quả và giao thức truyền nhận khi bên nhận chưa sẵn sàng. Khả năng phát hiện các bản RTL lỗi tăng từ 2/5 lên 5/5.
 ## Ban 1
 
 - Dong LOI dau tien:
